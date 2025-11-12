@@ -78,7 +78,7 @@ export const login = async (req, res) => {
     const token = jwt.sign(payload, process.env.JWT_SECRET, expiration) //firma digital con la clave secreta
     // console.log(token)
 
-    //2) respondo al cliente con la orden de crear una cookie
+    //2) respondo al cliente con la orden de crear una cookie (npm cookie-parser)
     res.cookie("access_token", token,{
         httpOnly: true, // la cookie solo se puede acceder en el servidor
         // secure: true, //para que solo funciones con https
